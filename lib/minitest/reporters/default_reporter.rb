@@ -203,22 +203,12 @@ module Minitest
         end
       end
 
-      def location(exception)
-        last_before_assertion = ''
-        exception.backtrace.reverse_each do |s|
-          break if s =~ /in .(assert|refute|flunk|pass|fail|raise|must|wont)/
-          last_before_assertion = s
-        end
-
-        last_before_assertion.sub(/:in .*$/, '')
-      end
-
       def message_for(test)
         e = test.failure
 
         if test.skipped?
           if @detailed_skip
-            "Skipped:\n#{test_class(test)}##{test.name} [#{location(e)}]:\n#{e.message}"
+            "Skipped:\n#{test_class(test)}##{test.name} [#{e.location}]:\n#{e.message}"
           end
         elsif test.error?
           "Error:\n#{test_class(test)}##{test.name}:\n#{e.message}"
