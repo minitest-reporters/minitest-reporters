@@ -44,7 +44,7 @@
 
     <% suites.each do |suite| %>
         <div class="panel panel-default">
-            <div class="panel-heading"><strong><%= suite[:name] %></strong>
+            <div class="panel-heading"><strong><%= ERB::Util.h(suite[:name]) %></strong>
                 <span class="pull-right">
                     <span class="<%= 'text-info' if (suite[:fail_count] == 0 && suite[:error_count] == 0) %>"><%= '%d' % suite[:test_count] %> tests</span>,
                     <span class="<%= 'text-info' if (failures == 0 && errors == 0) %>"> <%= '%d' % suite[:assertion_count] %> assertions</span>,
@@ -66,13 +66,13 @@
                                 <% else %>
                                     <span class="glyphicon glyphicon-remove text-danger"  aria-hidden="true"></span>
                                 <% end %>
-                                <%= friendly_name(test) %>
+                                <%= ERB::Util.h(friendly_name(test)) %>
                                 <span class="pull-right">
                                     Assertions <%= test.assertions %>, time <%= ('%.6fs' % test.time) %>
                                 </span>
                             </h5>
                             <% if !test.passed? %>
-                                <pre class="list-group-item-text"><%= "#{location(test.failure)}\n\n#{test.failure.message}" %></pre>
+                                <pre class="list-group-item-text"><%= ERB::Util.h("#{location(test.failure)}\n\n#{test.failure.message}") %></pre>
                             <% end %>
                         </div>
                     <% end %>
