@@ -24,6 +24,23 @@ module MinitestReportersTest
       end
     end
 
+    def test_suite_headings_follow_results_when_tests_finish_out_of_order
+      @reporter.io = StringIO.new
+      first = Minitest::Test.new("test_first")
+      second = TestCase.new("test_second")
+      third = TestCase.new("test_third")
+
+      @reporter.before_test(first)
+      @reporter.before_test(second)
+      @reporter.record(Minitest::Result.from(second))
+      @reporter.before_test(third)
+      @reporter.record(Minitest::Result.from(third))
+      @reporter.record(Minitest::Result.from(first))
+
+      lines = @reporter.io.string.lines.map { |line| line.split.first }
+      assert_equal [TestCase.name, second.name, third.name, nil, Minitest::Test.name, first.name], lines
+    end
+
     def test_responds_to_test_name_after_record
       test_name = 'test_: Should foo'
       the_test_class = Class.new(Minitest::Test) do

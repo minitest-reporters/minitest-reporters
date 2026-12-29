@@ -50,8 +50,19 @@ module Minitest
         puts
       end
 
+      # Parallel tests can finish in a different order than they start.
+      # Print suite headings with the results in Minitest's synchronized record call.
+      def before_test(_test); end
+
       def record(test)
+        previous_suite = test_class(tests.last)
         super
+        suite = test_class(test)
+        if previous_suite != suite
+          after_suite(previous_suite) if previous_suite
+          before_suite(suite)
+        end
+
         record_print_status(test)
         record_print_failures_if_any(test) unless @suppress_inline_failure_output
       end
